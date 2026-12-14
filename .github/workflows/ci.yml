@@ -16,6 +16,10 @@ jobs:
         uses: braininavatgroup/homebrew-tap/.github/actions/public-tree-check@6e1d01dfcb5f915e40b452422dd282f4e267939f
         with:
           denylist: ${{ vars.PUBLIC_TREE_DENYLIST }}
+      # A failed read that silently becomes empty, zero or done; the lint is a
+      # generated copy and is never edited here (tools/check-silent-defaults.source.json).
+      - name: Silent-default lint
+        run: node tools/check-silent-defaults.mjs
       - name: Tap this checkout
         run: |
           brew tap braininavatgroup/tap "$GITHUB_WORKSPACE"
