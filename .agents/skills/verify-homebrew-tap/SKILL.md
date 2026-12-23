@@ -11,7 +11,7 @@ Run from the repository root, in order, and stop at the first failure.
 |---|---|---|
 | 1. Fast check | `tools/pre-push` | The silent-default lint, and that each cask is valid Ruby, in under a second. Claude Code runs it before it finishes, and biv-ship before a push |
 | 2. The cask | `tools/check.sh` | Homebrew itself accepts each cask as it is in this checkout, downloads the real DMG, matches its checksum, opens it, and finds the app, its minimum macOS and its architectures as the cask says. Needs macOS and the network |
-| 3. The version | `curl -fsS https://writ.braininavat.dance/appcast.json` | Its `version`, `url` and `sha256` match `Casks/writ.rb`, so Homebrew offers the same Writ as the website |
+| 3. The version | `curl -fsSL https://writ.braininavat.dance/appcast.json` | Its `version`, `url` and `sha256` match `Casks/writ.rb`, so Homebrew offers the same Writ as the website |
 
 Step 2 installs nothing. It runs in a throwaway copy of Homebrew at
 `.context/homebrew`; delete that folder to start fresh. If the audit reports
