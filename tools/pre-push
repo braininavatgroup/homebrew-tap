@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# The fast check, under a second: Claude Code runs it before it finishes
+# (.claude/hooks/stop-check.mjs) and biv-ship before every push (BIV-2339).
+# tools/check.sh, the full check CI runs, starts with it.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+node tools/check-silent-defaults.mjs
+if command -v ruby >/dev/null; then
+  for cask in Casks/*.rb; do ruby -c "$cask" >/dev/null; done
+else
+  echo "no Ruby here, so the casks were not parsed; CI's macOS job audits them"
+fi
