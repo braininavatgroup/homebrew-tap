@@ -6,6 +6,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 node tools/check-silent-defaults.mjs
+tools/check-python.sh
 if command -v ruby >/dev/null; then
   for cask in Casks/*.rb; do ruby -c "$cask" >/dev/null; done
 else
